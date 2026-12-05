@@ -8,6 +8,6 @@ metrics = model.val(
     split='test',
     task="obb",
     conf=0.01,
-    name='mvtec_test',
+    name='mvtec_mobilev3_test',
     nms=True,
 )

@@ -1,0 +1,38 @@
+# Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
+
+# Model docs: https://docs.ultralytics.com/models/yolov9
+# Task docs: https://docs.ultralytics.com/tasks/detect
+
+# Parameters
+nc: 1 # number of classes
+
+# MobileNetV3-small backbone
+backbone:
+  - [-1, 1, TorchVision, [576, mobilenet_v3_small, None, True, 1, True]]    # [out_channels, model, weights, unwrap, truncate, split]
+  # Extract MobileNetV2 feature maps
+  - [0, 1, Index, [24, 3]]       # P3/8
+  - [0, 1, Index, [48, 8]]      # P4/16
+  - [0, 1, Index, [576, 13]]    # P5/32
+  
+head:
+  - [-1, 1, nn.Upsample, [None, 2, 'nearest']]
+  - [[-1, 2], 1, Concat, [1]]  # cat backbone P4
+  - [-1, 1, PHA, [512]] # PHA
+  - [-1, 1, RepNCSPELAN4, [512, 512, 256, 1]]  # 12
+
+  - [-1, 1, nn.Upsample, [None, 2, 'nearest']]
+  - [[-1, 1], 1, Concat, [1]]  # cat backbone P3
+  - [-1, 1, PHA, [256]]
+  - [-1, 1, RepNCSPELAN4, [256, 256, 128, 1]]  # 15 (P3/8-small)
+
+  - [-1, 1, ADown, [256]]
+  - [[-1, 7], 1, Concat, [1]]  # cat head P4
+  - [-1, 1, PHA, [512]]
+  - [-1, 1, RepNCSPELAN4, [512, 512, 256, 1]]  # 18 (P4/16-medium)
+
+  - [-1, 1, ADown, [512]]
+  - [[-1, 3], 1, Concat, [1]]  # cat head P5
+  - [-1, 1, PHA, [512]]
+  - [-1, 1, RepNCSPELAN4, [512, 512, 256, 1]]  # 21 (P5/32-large)
+
+  - [[11, 15, 19], 1, OBB, [nc, 2]]  # DDetect(P3, P4, P5)

@@ -39,6 +39,7 @@ python3 tools/train/train_mvtec.py
 python3 tools/train/train_HRSC2016.py
 python3 tools/train/train_mvtec_mobilev2.py
 python3 tools/train/train_mvtec_mobilev3.py
+python3 tools/train/train_HRSC2016_mobilev3.py
 ```
   - Resume Training
   
@@ -50,4 +51,6 @@ python3 tools/train/resume_pha.py
 ```
 python3 tools/test/test_mvtec.py
 python3 tools/test/test_hrsc.py
+python3 tools/test/test_mvtec_mobilev3.py
+python3 tools/test/test_hrsc_mobilev3.py
 ```
