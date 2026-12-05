@@ -17,7 +17,7 @@ def main():
         optimizer="SGD",
         pretrained=False,
         patience=0,
-        name="pha_test_b4_600",
+        name="pha_test_b16_600",
         project="/workspace/PHA_YOLO/runs/obb",
         seed=0,
         deterministic=True,

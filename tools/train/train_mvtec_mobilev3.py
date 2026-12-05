@@ -3,7 +3,7 @@ from ultralytics import YOLO
 
 def main():
     model = YOLO(
-        "/workspace/PHA_YOLO/ultralytics/cfg/models/v8/yolov8-obb_PHA_DSConv.yaml",
+        "/workspace/PHA_YOLO/ultralytics/cfg/models/v9/yolov9c_PHA_mobilev3.yaml",
         task="obb",
     )
 
@@ -12,12 +12,12 @@ def main():
         epochs=600,
         imgsz=640,
         batch=16,
-        device=0,
+        device=[0,1],
         amp=False,
         optimizer="SGD",
         pretrained=False,
         patience=0,
-        name="pha_dsconv_b4_600",
+        name="pha_mobilev3_b16_600",
         project="/workspace/PHA_YOLO/runs/obb",
         seed=0,
         deterministic=True,

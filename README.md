@@ -37,6 +37,8 @@ python3 convert_dataset/convert_hrsc2016.py
 ```
 python3 tools/train/train_mvtec.py
 python3 tools/train/train_HRSC2016.py
+python3 tools/train/train_mvtec_mobilev2.py
+python3 tools/train/train_mvtec_mobilev3.py
 ```
   - Resume Training
   
