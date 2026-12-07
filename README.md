@@ -37,9 +37,10 @@ python3 convert_dataset/convert_hrsc2016.py
 ```
 python3 tools/train/train_mvtec.py
 python3 tools/train/train_HRSC2016.py
-python3 tools/train/train_mvtec_mobilev2.py
 python3 tools/train/train_mvtec_mobilev3.py
 python3 tools/train/train_HRSC2016_mobilev3.py
+python3 tools/train/train_mvtec_mobilev3l.py
+python3 tools/train/train_HRSC2016_mobilev3l.py
 ```
   - Resume Training
   
@@ -53,4 +54,6 @@ python3 tools/test/test_mvtec.py
 python3 tools/test/test_hrsc.py
 python3 tools/test/test_mvtec_mobilev3.py
 python3 tools/test/test_hrsc_mobilev3.py
+python3 tools/test/test_mvtec_mobilev3l.py
+python3 tools/test/test_hrsc_mobilev3l.py
 ```

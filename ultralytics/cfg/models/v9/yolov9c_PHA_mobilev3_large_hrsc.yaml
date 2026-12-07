@@ -4,15 +4,15 @@
 # Task docs: https://docs.ultralytics.com/tasks/detect
 
 # Parameters
-nc: 13 # number of classes
+nc: 1 # number of classes
 
-# MobileNetV3-small backbone
+# MobileNetV3-large backbone
 backbone:
-  - [-1, 1, TorchVision, [576, mobilenet_v3_small, None, True, 1, True]]    # [out_channels, model, weights, unwrap, truncate, split]
-  # Extract MobileNetV2 feature maps
-  - [0, 1, Index, [24, 3]]       # P3/8
-  - [0, 1, Index, [48, 8]]      # P4/16
-  - [0, 1, Index, [576, 13]]    # P5/32
+  - [-1, 1, TorchVision, [960, mobilenet_v3_large, None, True, 1, True]]    # [out_channels, model, weights, unwrap, truncate, split]
+  # Extract feature maps
+  - [0, 1, Index, [40, 7]]       # P3/8
+  - [0, 1, Index, [112, 13]]      # P4/16
+  - [0, 1, Index, [960, 17]]    # P5/32
   
 head:
   - [-1, 1, nn.Upsample, [None, 2, 'nearest']]
