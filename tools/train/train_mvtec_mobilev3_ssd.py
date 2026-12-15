@@ -3,7 +3,7 @@ from ultralytics import YOLO
 
 def main():
     model = YOLO(
-        "/workspace/PHA_YOLO/ultralytics/cfg/models/v9/yolov9c_PHA_mobilev2.yaml",
+        "/workspace/PHA_YOLO/ultralytics/cfg/models/v9/yolov9c_PHA_mobilev3_ssd.yaml",
         task="obb",
     )
 
@@ -17,7 +17,7 @@ def main():
         optimizer="SGD",
         pretrained=False,
         patience=0,
-        name="pha_mobilev2_b16_600",
+        name="pha_mobilev3_ssd_b16_600",
         project="/workspace/PHA_YOLO/runs/obb",
         seed=0,
         deterministic=True,
