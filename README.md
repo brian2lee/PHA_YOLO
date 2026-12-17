@@ -41,10 +41,10 @@ python3 tools/train/train_mvtec_mobilev3.py
 python3 tools/train/train_HRSC2016_mobilev3.py
 python3 tools/train/train_mvtec_mobilev3l.py
 python3 tools/train/train_HRSC2016_mobilev3l.py
-python3 tools/train/train_mvtec_mobilev3_ssd.py
-python3 tools/train/train_HRSC2016_mobilev3_ssd.py
-python3 tools/train/train_mvtec_mobilev3_ssd_large.py
-python3 tools/train/train_HRSC2016_mobilev3_ssd_large.py
+python3 tools/train/train_mvtec_phamobile.py
+python3 tools/train/train_HRSC2016_phamobile.py
+python3 tools/train/train_mvtec_phamobile_large.py
+python3 tools/train/train_HRSC2016_phamobile_large.py
 ```
   - Resume Training
   

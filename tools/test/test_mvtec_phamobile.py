@@ -2,7 +2,7 @@ from ultralytics import YOLO
 import numpy as np
 
 # Load a model
-model = YOLO('/workspace/PHA_YOLO/runs/obb/pha_mobilev3_ssd_b16_600/weights/best.pt')
+model = YOLO('/workspace/PHA_YOLO/runs/obb/phamobile_b16_600/weights/best.pt')
 metrics = model.val(
     data='/workspace/PHA_YOLO/ultralytics/cfg/datasets/mvtec.yaml',
     split='test',

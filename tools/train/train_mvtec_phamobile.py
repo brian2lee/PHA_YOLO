@@ -3,12 +3,12 @@ from ultralytics import YOLO
 
 def main():
     model = YOLO(
-        "/workspace/PHA_YOLO/ultralytics/cfg/models/v9/yolov9c_PHA_mobilev3_ssd_large_hrsc.yaml",
+        "/workspace/PHA_YOLO/ultralytics/cfg/models/v9/phamobile.yaml",
         task="obb",
     )
 
     model.train(
-        data="/workspace/PHA_YOLO/ultralytics/cfg/datasets/hrsc2016.yaml",
+        data="/workspace/PHA_YOLO/ultralytics/cfg/datasets/mvtec.yaml",
         epochs=600,
         imgsz=640,
         batch=16,
@@ -17,7 +17,7 @@ def main():
         optimizer="SGD",
         pretrained=False,
         patience=0,
-        name="pha_mobilev3_ssd_large_hrsc2016_b16_600",
+        name="phamobile_b16_600",
         project="/workspace/PHA_YOLO/runs/obb",
         seed=0,
         deterministic=True,
