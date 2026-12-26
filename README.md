@@ -41,10 +41,16 @@ python3 tools/train/train_mvtec_mobilev3.py
 python3 tools/train/train_HRSC2016_mobilev3.py
 python3 tools/train/train_mvtec_mobilev3l.py
 python3 tools/train/train_HRSC2016_mobilev3l.py
-python3 tools/train/train_mvtec_phamobile.py
-python3 tools/train/train_HRSC2016_phamobile.py
-python3 tools/train/train_mvtec_phamobile_large.py
-python3 tools/train/train_HRSC2016_phamobile_large.py
+python3 tools/train/train_mvtec_mobilenetv3.py
+python3 tools/train/train_HRSC2016_mobilenetv3.py
+python3 tools/train/train_mvtec_mobilenetv3_large.py
+python3 tools/train/train_HRSC2016_mobilenetv3_large.py
+python3 tools/train/train_mvtec_phalite.py
+python3 tools/train/train_HRSC2016_phalite.py
+python3 tools/train/train_mvtec_mobilev3_phalite.py
+python3 tools/train/train_HRSC2016_mobilev3_phalite.py
+python3 tools/train/train_mvtec_mobilev3_phalite_large.py
+python3 tools/train/train_HRSC2016_mobilev3_phalite_large.py
 ```
   - Resume Training
   
@@ -60,8 +66,14 @@ python3 tools/test/test_mvtec_mobilev3.py
 python3 tools/test/test_hrsc_mobilev3.py
 python3 tools/test/test_mvtec_mobilev3l.py
 python3 tools/test/test_hrsc_mobilev3l.py
-python3 tools/test/test_mvtec_phamobile.py
-python3 tools/test/test_hrsc_phamobile.py
-python3 tools/test/test_mvtec_phamobile_large.py
-python3 tools/test/test_hrsc_phamobile_large.py
+python3 tools/test/test_mvtec_mobilenetv3.py
+python3 tools/test/test_hrsc_mobilenetv3.py
+python3 tools/test/test_mvtec_mobilenetv3_large.py
+python3 tools/test/test_hrsc_mobilenetv3_large.py
+python3 tools/test/test_mvtec_phalite.py
+python3 tools/test/test_hrsc_phalite.py
+python3 tools/test/test_mvtec_phalite_mobilev3.py
+python3 tools/test/test_hrsc_phalite_mobilev3.py
+python3 tools/test/test_mvtec_phalite_mobilev3_large.py
+python3 tools/test/test_hrsc_phalite_mobilev3_large.py
 ```

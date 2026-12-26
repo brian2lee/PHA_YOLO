@@ -73,6 +73,7 @@ from ultralytics.nn.modules import (
     SSDLite,
     SSDLitePHA,
     SHA,
+    SSDLiteSHA,
     CoordAtt,
     ShiftViTBlockv2,
 )
@@ -1653,6 +1654,7 @@ def parse_model(d, ch, verbose=True):
             SSDLite,
             SSDLitePHA,
             SHA,
+            SSDLiteSHA,
         }
     )
     repeat_modules = frozenset(  # modules with 'repeat' arguments

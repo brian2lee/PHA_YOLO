@@ -80,6 +80,7 @@ from .conv import (
     SSDLite,
     SSDLitePHA,
     SHA,
+    SSDLiteSHA,
     CoordAtt,
     ShiftViTBlockv2,
 
@@ -191,6 +192,7 @@ __all__ = (
     "SSDLite",
     "SSDLitePHA",
     "SHA",
+    "SSDLiteSHA",
     "CoordAtt",
     "ShiftViTBlockv2",
 )

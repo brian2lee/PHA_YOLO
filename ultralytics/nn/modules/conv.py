@@ -31,6 +31,7 @@ __all__ = (
     "ShiftViTBlockv2",
     "ChannelAttention2",
     "SHA",
+    "SSDLiteSHA",
 )
 
 
@@ -1113,3 +1114,49 @@ class SHA(nn.Module):
         output = self.out(add2)
 
         return output
+
+class SSDLiteSHA(nn.Module):
+    def __init__(self, c1, c2, stride=1):
+        super().__init__()
+
+        # Pointwise convolution
+        self.pw1 = nn.Sequential(
+            nn.Conv2d(c1, c2, kernel_size=1, bias=False),
+            nn.BatchNorm2d(c2),
+            nn.ReLU6(inplace=True),
+        )
+
+        # Depthwise convolution
+        self.dw = nn.Sequential(
+            nn.Conv2d(
+                c2,
+                c2,
+                kernel_size=3,
+                stride=stride,
+                padding=1,
+                groups=c2,
+                bias=False,
+            ),
+            nn.BatchNorm2d(c2),
+            nn.ReLU6(inplace=True),
+        )
+
+        # Pointwise projection
+        self.pw2 = nn.Sequential(
+            nn.Conv2d(c2, c2, kernel_size=1, bias=False),
+            nn.BatchNorm2d(c2),
+        )
+
+        # SHA
+        self.sha = SHA(
+            dim=c2,
+            out=c2,
+        )
+
+    def forward(self, x):
+        x = self.pw1(x)
+        x = self.dw(x)
+        x = self.pw2(x)
+        x = self.sha(x)
+
+        return x
