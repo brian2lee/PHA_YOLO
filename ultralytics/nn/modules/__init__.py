@@ -78,9 +78,7 @@ from .conv import (
     SpatialAttention,
     PHA,
     SSDLite,
-    SSDLitePHA,
     SHA,
-    SSDLiteSHA,
     CoordAtt,
     ShiftViTBlockv2,
 
@@ -190,9 +188,7 @@ __all__ = (
     "A2C2f",
     "PHA",
     "SSDLite",
-    "SSDLitePHA",
     "SHA",
-    "SSDLiteSHA",
     "CoordAtt",
     "ShiftViTBlockv2",
 )

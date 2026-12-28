@@ -26,12 +26,10 @@ __all__ = (
     "Index",
     "PHA",
     "SSDLite",
-    "SSDLitePHA",
     "CoordAtt",
     "ShiftViTBlockv2",
     "ChannelAttention2",
     "SHA",
-    "SSDLiteSHA",
 )
 
 
@@ -979,89 +977,40 @@ class PHA(nn.Module):
 
         return output
 
+
 class SSDLite(nn.Module):
     def __init__(self, c1, c2, stride=1):
         super().__init__()
 
-        # Pointwise expansion / channel adjustment
-        self.pw1 = nn.Sequential(
-            nn.Conv2d(c1, c2, kernel_size=1, bias=False),
-            nn.BatchNorm2d(c2),
-            nn.ReLU6(inplace=True),
-        )
-
         # Depthwise convolution
         self.dw = nn.Sequential(
             nn.Conv2d(
-                c2,
-                c2,
+                c1,
+                c1,
                 kernel_size=3,
                 stride=stride,
                 padding=1,
-                groups=c2,
+                groups=c1,
                 bias=False,
             ),
-            nn.BatchNorm2d(c2),
+            nn.BatchNorm2d(c1),
             nn.ReLU6(inplace=True),
         )
 
         # Pointwise projection
-        self.pw2 = nn.Sequential(
-            nn.Conv2d(c2, c2, kernel_size=1, bias=False),
-            nn.BatchNorm2d(c2),
-        )
-
-    def forward(self, x):
-        x = self.pw1(x)
-        x = self.dw(x)
-        x = self.pw2(x)
-        return x
-
-
-class SSDLitePHA(nn.Module):
-    def __init__(self, c1, c2, stride=1):
-        super().__init__()
-
-        # Pointwise convolution
-        self.pw1 = nn.Sequential(
-            nn.Conv2d(c1, c2, kernel_size=1, bias=False),
-            nn.BatchNorm2d(c2),
-            nn.ReLU6(inplace=True),
-        )
-
-        # Depthwise convolution
-        self.dw = nn.Sequential(
+        self.pw = nn.Sequential(
             nn.Conv2d(
+                c1,
                 c2,
-                c2,
-                kernel_size=3,
-                stride=stride,
-                padding=1,
-                groups=c2,
+                kernel_size=1,
                 bias=False,
             ),
             nn.BatchNorm2d(c2),
-            nn.ReLU6(inplace=True),
-        )
-
-        # Pointwise projection
-        self.pw2 = nn.Sequential(
-            nn.Conv2d(c2, c2, kernel_size=1, bias=False),
-            nn.BatchNorm2d(c2),
-        )
-
-        # PHA
-        self.pha = PHA(
-            dim=c2,
-            out=c2,
         )
 
     def forward(self, x):
-        x = self.pw1(x)
         x = self.dw(x)
-        x = self.pw2(x)
-        x = self.pha(x)
-
+        x = self.pw(x)
         return x
 
 
@@ -1114,49 +1063,3 @@ class SHA(nn.Module):
         output = self.out(add2)
 
         return output
-
-class SSDLiteSHA(nn.Module):
-    def __init__(self, c1, c2, stride=1):
-        super().__init__()
-
-        # Pointwise convolution
-        self.pw1 = nn.Sequential(
-            nn.Conv2d(c1, c2, kernel_size=1, bias=False),
-            nn.BatchNorm2d(c2),
-            nn.ReLU6(inplace=True),
-        )
-
-        # Depthwise convolution
-        self.dw = nn.Sequential(
-            nn.Conv2d(
-                c2,
-                c2,
-                kernel_size=3,
-                stride=stride,
-                padding=1,
-                groups=c2,
-                bias=False,
-            ),
-            nn.BatchNorm2d(c2),
-            nn.ReLU6(inplace=True),
-        )
-
-        # Pointwise projection
-        self.pw2 = nn.Sequential(
-            nn.Conv2d(c2, c2, kernel_size=1, bias=False),
-            nn.BatchNorm2d(c2),
-        )
-
-        # SHA
-        self.sha = SHA(
-            dim=c2,
-            out=c2,
-        )
-
-    def forward(self, x):
-        x = self.pw1(x)
-        x = self.dw(x)
-        x = self.pw2(x)
-        x = self.sha(x)
-
-        return x

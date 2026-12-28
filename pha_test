@@ -52,7 +52,7 @@ python3 tools/train/train_mvtec.py
 
 # resume training
 > change checkpoint /home/brian/PHA_YOLO/tools/train/resume_pha.py
-python3 tools/train/resume_pha.py
+python3 tools/train/resume_train.py
 
 #check last epoch
 python3 - <<'PY'
