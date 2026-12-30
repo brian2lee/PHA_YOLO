@@ -25,6 +25,7 @@ __all__ = (
     "RepConv",
     "Index",
     "PHA",
+    "MPHA",
     "SSDLite",
     "CoordAtt",
     "ShiftViTBlockv2",
@@ -977,6 +978,86 @@ class PHA(nn.Module):
 
         return output
 
+class MPHA(nn.Module):
+    def __init__(self, dim,out, input_resolution=(64, 64), n_div=12, ratio=4., act_layer=nn.LeakyReLU, norm_layer=nn.BatchNorm2d):
+        super(MPHA, self).__init__()
+
+        # Shared normalization layer for the input
+        self.norm1 = norm_layer(dim)
+
+        # CoordAtt branch
+        self.coord_att = CoordAtt(inp=dim)
+        self.pre_bottleneck = nn.Sequential(
+        nn.Conv2d(dim, dim // 2, 1),
+        nn.BatchNorm2d(dim // 2),
+        nn.ReLU(),
+        nn.Conv2d(dim // 2, dim, 1)
+        )
+        
+
+        # ShiftViTBlockv2 branch
+        self.shift_vit = ShiftViTBlockv2(
+            dim=dim,
+            n_div=n_div,
+            ratio=ratio,
+            act_layer=act_layer,
+            norm_layer=norm_layer,
+            input_resolution=input_resolution
+        )
+
+        # LayerNorm and DSConv for final processing
+        self.norm2 = norm_layer(dim)
+        self.dsconv = nn.Sequential(
+            # 3x3 Depthwise Convolution
+            nn.Conv2d(
+                dim,
+                dim,
+                kernel_size=3,
+                stride=1,
+                padding=1,
+                groups=dim,
+                bias=False
+            ),
+            nn.BatchNorm2d(dim),
+            act_layer(),
+
+            # 1x1 Pointwise Convolution
+            nn.Conv2d(
+                dim,
+                dim,
+                kernel_size=1,
+                bias=False
+            ),
+        nn.BatchNorm2d(dim)
+    )
+        self.out = nn.Conv2d(dim, out, 1)if out else nn.Identity()
+
+    def forward(self, x):
+        x = self.pre_bottleneck(x)
+        x_norm = self.norm1(x)
+
+        # Parallel paths
+        coord_out = self.coord_att(x_norm)
+        shift_out = self.shift_vit(x_norm)
+
+        # 👇 儲存注意力圖供外部可視化用
+        # self.coord_att_map = self.coord_att.att_map  # (B, 1, H, W)
+        # self.shift_att_map = self.shift_vit.att_map  # (B, 1, 1, 1)
+
+
+
+        # Add1: Combine input with outputs from CoordAtt and ShiftViTBlockv2
+        add1 = x + coord_out + shift_out
+
+        # Apply LayerNorm and DSConv
+        norm_out = self.norm2(add1)
+        dsconv_out = self.dsconv(norm_out)
+
+        # Add2: Combine add1 with processed output
+        add2 = add1 + dsconv_out
+        output = self.out(add2)
+
+        return output
 
 class SSDLite(nn.Module):
     def __init__(self, c1, c2, stride=1):

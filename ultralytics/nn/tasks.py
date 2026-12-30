@@ -70,6 +70,7 @@ from ultralytics.nn.modules import (
     YOLOESegment,
     v10Detect,
     PHA,
+    MPHA,
     SSDLite,
     SHA,
     CoordAtt,
@@ -1649,6 +1650,7 @@ def parse_model(d, ch, verbose=True):
             C2fCIB,
             A2C2f,
             PHA,
+            MPHA,
             SSDLite,
             SHA,
         }

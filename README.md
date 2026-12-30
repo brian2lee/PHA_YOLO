@@ -35,22 +35,35 @@ python3 convert_dataset/convert_hrsc2016.py
 ```
   - Start Training
 ```
+# gelan + phapafpn
 python3 tools/train/pha/train_mvtec.py
 python3 tools/train/pha/train_HRSC2016.py
+# mobilenetv3 + phapafpn
 python3 tools/train/pha/train_mvtec_pha_mobilev3.py
 python3 tools/train/pha/train_HRSC2016_pha_mobilev3.py
 python3 tools/train/pha/train_mvtec_pha_mobilev3l.py
 python3 tools/train/pha/train_HRSC2016_pha_mobilev3l.py
+# mobilenetv3 + ssdlite
 python3 tools/train/mobilenetv3/train_mvtec_mobilenetv3.py
 python3 tools/train/mobilenetv3/train_HRSC2016_mobilenetv3.py
 python3 tools/train/mobilenetv3/train_mvtec_mobilenetv3_large.py
 python3 tools/train/mobilenetv3/train_HRSC2016_mobilenetv3_large.py
+# gelan + phalite
 python3 tools/train/phalite/train_mvtec_phalite.py
 python3 tools/train/phalite/train_HRSC2016_phalite.py
+# mobilenetv3 + phalite
 python3 tools/train/phalite/train_mvtec_mobilev3_phalite.py
 python3 tools/train/phalite/train_HRSC2016_mobilev3_phalite.py
 python3 tools/train/phalite/train_mvtec_mobilev3_phalite_large.py
 python3 tools/train/phalite/train_HRSC2016_mobilev3_phalite_large.py
+# gelan + mphapafpn
+python3 tools/train/mpha/train_mvtec_mpha.py
+python3 tools/train/mpha/train_HRSC2016_mpha.py
+# mobilenetv3 + mphapafpn
+python3 tools/train/mpha/train_mvtec_mpha_mobilev3.py
+python3 tools/train/mpha/train_HRSC2016_mpha_mobilev3.py
+python3 tools/train/mpha/train_mvtec_mpha_mobilev3_large.py
+python3 tools/train/mpha/train_mvtec_mpha_mobilev3_large.py
 ```
   - Resume Training
   
@@ -60,20 +73,33 @@ python3 tools/train/resume_train.py
 ```
 ## Test
 ```
+# gelan + phapafpn
 python3 tools/test/pha/test_mvtec.py
 python3 tools/test/pha/test_hrsc.py
+# mobilenetv3 + phapafpn
 python3 tools/test/pha/test_mvtec_pha_mobilev3.py
 python3 tools/test/pha/test_hrsc_pha_mobilev3.py
 python3 tools/test/pha/test_mvtec_pha_mobilev3l.py
 python3 tools/test/pha/test_hrsc_pha_mobilev3l.py
+# mobilenetv3 + ssdlite
 python3 tools/test/mobilenetv3/test_mvtec_mobilenetv3.py
 python3 tools/test/mobilenetv3/test_hrsc_mobilenetv3.py
 python3 tools/test/mobilenetv3/test_mvtec_mobilenetv3_large.py
 python3 tools/test/mobilenetv3/test_hrsc_mobilenetv3_large.py
+# gelan + phalite
 python3 tools/test/phalite/test_mvtec_phalite.py
 python3 tools/test/phalite/test_hrsc_phalite.py
+# mobilenetv3 + phalite
 python3 tools/test/phalite/test_mvtec_phalite_mobilev3.py
 python3 tools/test/phalite/test_hrsc_phalite_mobilev3.py
 python3 tools/test/phalite/test_mvtec_phalite_mobilev3_large.py
 python3 tools/test/phalite/test_hrsc_phalite_mobilev3_large.py
+# gelan + mphapafpn
+python3 tools/test/mpha/test_mvtec_mpha.py
+python3 tools/test/mpha/test_hrsc_mpha.py
+# mobilenetv3 + mphapafpn
+python3 tools/test/mpha/test_mvtec_mpha_mobilev3.py
+python3 tools/test/mpha/test_hrsc_mpha_mobilev3.py
+python3 tools/test/mpha/test_mvtec_mpha_mobilev3_large.py
+python3 tools/test/mpha/test_hrsc_mpha_mobilev3_large.py
 ```
